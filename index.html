@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RED-X MAILER - Software Solutions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon-red: #ff0055;
+            --neon-red-glow: rgba(255, 0, 85, 0.3);
+            --neon-blue: #00f3ff;
+            --neon-purple: #9d4edd;
+            --neon-aqua: #00ffc8;
+            --glass-bg: rgba(15, 23, 42, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+        
+        * {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0a0a1a 0%, #12122e 50%, #1a1a3e 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #e2e8f0;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(157, 78, 221, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(0, 243, 255, 0.1) 0%, transparent 50%);
+            z-index: -1;
+        }
+        
+        /* Glass Morphism */
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.3),
+                0 0 0 1px rgba(255, 255, 255, 0.05),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .glass-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--neon-red);
+            box-shadow: 0 15px 40px rgba(255, 0, 85, 0.2);
+        }
+        
+        /* Text Effects */
+        .text-gradient {
+            background: linear-gradient(135deg, var(--neon-red), var(--neon-aqua), var(--neon-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .neon-glow {
+            text-shadow: 0 0 10px currentColor;
+        }
+        
+        /* Buttons */
+        .glow-button {
+            background: linear-gradient(135deg, var(--neon-red), var(--neon-purple));
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .glow-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 0, 85, 0.3);
+        }
+        
+        .glow-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        /* Form Elements */
+        .glass-input {
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 12px 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .glass-input:focus {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: var(--neon-red);
+            box-shadow: 0 0 20px rgba(255, 0, 85, 0.2);
+            outline: none;
+        }
+        
+        /* Software dropdown specific styles */
+        .software-dropdown {
+            background: rgba(0, 0, 0, 0.7) !important;
+            border: 1px solid var(--neon-red) !important;
+            color: #ffffff !important;
+            backdrop-filter: blur(15px);
+        }
+        
+        .software-dropdown option {
+            background: rgba(10, 10, 30, 0.9);
+            color: #ffffff;
+            padding: 12px;
+        }
+        
+        .software-dropdown option:hover {
+            background: rgba(255, 0, 85, 0.2);
+        }
+        
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 0, 85, 0.3);
+            border-radius: 50%;
+            border-top-color: var(--neon-red);
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Scrollbar */
+        .scrollbar-custom::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .scrollbar-custom::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+        
+        .scrollbar-custom::-webkit-scrollbar-thumb {
+            background: linear-gradient(var(--neon-red), var(--neon-purple));
+            border-radius: 10px;
+        }
+        
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            animation: slideInRight 0.3s ease-out;
+            max-width: 400px;
+        }
+        
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        /* Category Software Section */
+        .category-section {
+            margin-bottom: 40px;
+        }
+        
+        .software-item-card {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .software-item-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--neon-red), var(--neon-purple));
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .software-item-card:hover::before {
+            transform: translateX(0);
+        }
+        
+        /* News Ticker Styles */
+        .news-ticker-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: linear-gradient(90deg, rgba(255, 0, 85, 0.2), rgba(157, 78, 221, 0.2));
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            height: 50px;
+            overflow: hidden;
+        }
+        
+        .news-ticker {
+            display: flex;
+            align-items: center;
+            height: 100%;
+            white-space: nowrap;
+            animation: scrollNews 30s linear infinite;
+        }
+        
+        .news-ticker:hover {
+            animation-play-state: paused;
+        }
+        
+        .news-item {
+            display: inline-flex;
+            align-items: center;
+            padding: 0 40px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .news-icon {
+            color: var(--neon-red);
+            margin-right: 12px;
+            font-size: 16px;
+        }
+        
+        @keyframes scrollNews {
+            0% {
+                transform: translateX(100%);
+            }
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .glass-panel {
+                padding: 20px !important;
+            }
+            .news-ticker-container {
+                height: 40px;
+            }
+            .news-item {
+                font-size: 12px;
+                padding: 0 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- News Ticker (Added) -->
+    <div id="newsTickerContainer" class="news-ticker-container hidden">
+        <div class="news-ticker">
+            <div id="newsTickerContent"></div>
+        </div>
+    </div>
+    
+    <!-- Notification Container -->
+    <div id="notificationContainer"></div>
+    
+    <!-- Navigation -->
+    <nav class="glass-panel fixed top-4 left-4 right-4 z-50 mx-auto max-w-7xl" id="mainNav">
+        <div class="flex items-center justify-between p-4">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-500 to-purple-600 flex items-center justify-center">
+                    <i class="fas fa-bolt text-white"></i>
+                </div>
+                <span class="text-xl font-bold text-gradient font-space">RED-X MAILER</span>
+            </div>
+            
+            <div class="hidden md:flex items-center space-x-6">
+                <a href="#softwareCategories" class="text-white/80 hover:text-white transition-colors">Software Categories</a>
+                <a href="#contact" class="text-white/80 hover:text-white transition-colors">Contact</a>
+                <a href="https://redxmailer.github.io/REDX-USER/" target="_blank" class="glow-button px-6 py-2">
+                    <i class="fas fa-user-plus mr-2"></i> Signup or Buy
+                </a>
+            </div>
+            
+            <button id="mobileMenuBtn" class="md:hidden text-white/80 hover:text-white">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden px-4 pb-4">
+            <div class="flex flex-col space-y-4">
+                <a href="#softwareCategories" class="text-white/80 hover:text-white py-2">Software Categories</a>
+                <a href="#contact" class="text-white/80 hover:text-white py-2">Contact</a>
+                <a href="https://redxmailer.github.io/REDX-USER/" target="_blank" class="glow-button px-6 py-3 text-center">
+                    <i class="fas fa-user-plus mr-2"></i> Signup or Buy
+                </a>
+                <a href="#softwareCategories" class="glow-button px-6 py-3 text-center bg-gradient-to-r from-blue-500 to-cyan-500" onclick="scrollToDownloadSection()">
+                    <i class="fas fa-download mr-2"></i> Download Our Software
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen flex items-center justify-center px-4 pt-20">
+        <div class="max-w-7xl mx-auto text-center">
+            <div class="glass-panel p-12">
+                <div class="inline-flex items-center justify-center w-24 h-24 rounded-2xl bg-gradient-to-br from-red-500 via-purple-600 to-blue-500 mb-8">
+                    <i class="fas fa-bolt text-white text-4xl"></i>
+                </div>
+                <h1 class="text-5xl md:text-7xl font-bold text-gradient mb-6 font-space">
+                    RED-X MAILER
+                </h1>
+                <p class="text-xl text-white/80 max-w-3xl mx-auto mb-10">
+                    Professional email marketing software with advanced features for bulk mailing campaigns
+                </p>
+                <div class="flex flex-col sm:flex-row gap-6 justify-center">
+                    <a href="https://redxmailer.github.io/REDX-USER/" target="_blank" class="glow-button px-8 py-4 text-lg">
+                        <i class="fas fa-shopping-cart mr-3"></i> Get Started
+                    </a>
+                    <a href="#softwareCategories" class="glow-button px-8 py-4 text-lg bg-gradient-to-r from-blue-500 to-cyan-500" onclick="scrollToDownloadSection()">
+                        <i class="fas fa-download mr-3"></i> Download Our Software
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Software Categories Section -->
+    <section id="softwareCategories" class="py-20 px-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gradient mb-4">Download Our Software – Software Categories</h2>
+                <p class="text-white/70 max-w-2xl mx-auto">Browse our collection of professional email marketing tools</p>
+            </div>
+            
+            <div id="categoriesContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Categories will be loaded here -->
+                <div class="glass-card p-8 text-center">
+                    <div class="loading mx-auto"></div>
+                    <p class="text-white/60 mt-4">Loading categories...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Category Software Display Section -->
+    <section id="categorySoftwareSection" class="py-20 px-4 bg-gradient-to-b from-transparent to-black/20 hidden">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex items-center justify-between mb-12">
+                <div>
+                    <h2 id="categoryTitle" class="text-3xl font-bold text-white mb-2"></h2>
+                    <p id="categoryDescription" class="text-white/70"></p>
+                </div>
+                <button onclick="showAllCategories()" class="glow-button px-6 py-3">
+                    <i class="fas fa-arrow-left mr-2"></i> Back to Categories
+                </button>
+            </div>
+            
+            <div id="categorySoftwareContainer" class="space-y-8">
+                <!-- Software items for selected category will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 px-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Contact Info -->
+                <div>
+                    <h2 class="text-4xl font-bold text-gradient mb-8">Contact Us</h2>
+                    <div id="contactInfoContainer" class="space-y-6">
+                        <div class="glass-card p-6">
+                            <div class="loading"></div>
+                            <p class="text-white/60 mt-2">Loading contact info...</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Vendor Info -->
+                    <div class="mt-12">
+                        <h3 class="text-2xl font-bold text-white mb-6">Vendor Information</h3>
+                        <div id="vendorInfoContainer" class="space-y-6">
+                            <div class="glass-card p-6">
+                                <div class="loading"></div>
+                                <p class="text-white/60 mt-2">Loading vendor info...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Demo Request Form -->
+                <div class="glass-panel p-8">
+                    <h3 class="text-2xl font-bold text-white mb-6">Request Live Demo</h3>
+                    <form id="demoRequestForm" class="space-y-6">
+                        <div>
+                            <label class="block text-white/80 mb-3">Full Name *</label>
+                            <input type="text" id="demoName" required placeholder="Your name" class="glass-input w-full">
+                        </div>
+                        <div>
+                            <label class="block text-white/80 mb-3">WhatsApp Number *</label>
+                            <input type="tel" id="demoWhatsApp" required placeholder="15668867875 (digits only)" 
+                                   pattern="[0-9]{10,15}" 
+                                   title="Enter 10-15 digits only (no + or spaces)"
+                                   class="glass-input w-full">
+                            <p class="text-xs text-white/60 mt-2">Enter digits only, e.g., 15668867875</p>
+                        </div>
+                        <div>
+                            <label class="block text-white/80 mb-3">Software Interested In *</label>
+                            <select id="demoSoftware" required class="glass-input w-full software-dropdown">
+                                <option value="">Select software</option>
+                            </select>
+                        </div>
+                        <button type="submit" id="submitDemoBtn" class="glow-button w-full py-4">
+                            <i class="fas fa-video mr-2"></i> Request Demo
+                        </button>
+                        <div id="demoFormMessage" class="hidden"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 px-4 border-t border-white/10">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-500 to-purple-600 flex items-center justify-center">
+                            <i class="fas fa-bolt text-white"></i>
+                        </div>
+                        <span class="text-xl font-bold text-gradient font-space">RED-X MAILER</span>
+                    </div>
+                    <p class="text-white/60">Professional Email Marketing Solutions</p>
+                </div>
+                
+                <div class="text-center md:text-right">
+                    <p class="text-white/60 mb-2">© 2024 RED-X MAILER. All rights reserved.</p>
+                    <p class="text-white/60">v5.0.0</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Loader -->
+    <div id="loader" class="hidden fixed inset-0 bg-black/80 flex items-center justify-center z-50">
+        <div class="text-center">
+            <div class="loading w-16 h-16 mx-auto"></div>
+            <p class="text-white mt-4" id="loaderText">Loading...</p>
+        </div>
+    </div>
+
+    <script>
+        // Configuration
+        const BACKEND_URL = 'https://script.google.com/macros/s/AKfycbzhLBLVKSPVF6DE6IWIjRzsmZHb4QI7IoDzu8fLGzUraUJIZsX4LDqiGpVkt7OUKv7M/exec';
+        
+        // State
+        let publicData = null;
+        let softwareItemsByCategory = {};
+        let categoriesMap = {};
+        let newsTickerInterval = null;
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            setupEventListeners();
+            loadPublicData();
+            
+            // Auto-refresh data every 60 seconds to get admin updates
+            setInterval(refreshPublicData, 60000);
+        });
+        
+        // Event listeners
+        function setupEventListeners() {
+            // Mobile menu
+            document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+                const menu = document.getElementById('mobileMenu');
+                menu.classList.toggle('hidden');
+            });
+            
+            // Demo request form
+            document.getElementById('demoRequestForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                await submitDemoRequest();
+            });
+            
+            // WhatsApp input validation - prevent + sign
+            document.getElementById('demoWhatsApp').addEventListener('input', function(e) {
+                // Remove any non-digit characters
+                this.value = this.value.replace(/\D/g, '');
+            });
+            
+            // Adjust nav position based on news ticker
+            adjustNavPosition();
+        }
+        
+        // Adjust navigation position if news ticker is visible
+        function adjustNavPosition() {
+            const newsTicker = document.getElementById('newsTickerContainer');
+            const mainNav = document.getElementById('mainNav');
+            
+            if (newsTicker && !newsTicker.classList.contains('hidden')) {
+                mainNav.style.top = '54px'; // News ticker height + margin
+            } else {
+                mainNav.style.top = '1rem';
+            }
+        }
+        
+        // Show notification
+        function showNotification(message, type = 'info') {
+            const container = document.getElementById('notificationContainer');
+            const notification = document.createElement('div');
+            
+            const colors = {
+                success: 'bg-green-500/20 text-green-400 border-green-500/30',
+                error: 'bg-red-500/20 text-red-400 border-red-500/30',
+                info: 'bg-blue-500/20 text-blue-400 border-blue-500/30',
+                warning: 'bg-yellow-500/20 text-yellow-400 border-yellow-500/30'
+            };
+            
+            notification.className = `notification ${colors[type]} border rounded-2xl p-5 mb-4 backdrop-blur-lg`;
+            notification.innerHTML = `
+                <div class="flex items-center">
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'} mr-4 text-xl"></i>
+                    <span class="flex-1 font-medium">${message}</span>
+                    <button onclick="this.parentElement.parentElement.remove()" class="ml-4 text-gray-400 hover:text-white">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            `;
+            
+            container.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.opacity = '0';
+                notification.style.transform = 'translateX(20px)';
+                setTimeout(() => notification.remove(), 300);
+            }, 5000);
+        }
+        
+        // Show loader
+        function showLoader(text = 'Loading...') {
+            document.getElementById('loaderText').textContent = text;
+            document.getElementById('loader').classList.remove('hidden');
+        }
+        
+        // Hide loader
+        function hideLoader() {
+            document.getElementById('loader').classList.add('hidden');
+        }
+        
+        // Show button loading
+        function showButtonLoading(button, text = 'Processing...') {
+            const originalHTML = button.innerHTML;
+            button.innerHTML = `<div class="loading inline-block mr-2"></div> ${text}`;
+            button.disabled = true;
+            return originalHTML;
+        }
+        
+        // Restore button
+        function restoreButton(button, originalHTML) {
+            button.innerHTML = originalHTML;
+            button.disabled = false;
+        }
+        
+        // API call
+        async function callAPI(action, data = {}) {
+            try {
+                const formData = new FormData();
+                formData.append('action', action);
+                
+                Object.keys(data).forEach(key => {
+                    if (data[key] !== undefined && data[key] !== null) {
+                        formData.append(key, data[key]);
+                    }
+                });
+                
+                const response = await fetch(BACKEND_URL, {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                return await response.json();
+            } catch (error) {
+                console.error('API Error:', error);
+                return { success: false, error: 'Network error. Please check your connection.' };
+            }
+        }
+        
+        // Format WhatsApp number for display
+        function formatWhatsAppNumber(number) {
+            if (!number) return '';
+            
+            // Remove all non-digits
+            const digits = number.toString().replace(/\D/g, '');
+            
+            if (digits.length === 10) {
+                return `+1 (${digits.substring(0, 3)}) ${digits.substring(3, 6)}-${digits.substring(6)}`;
+            }
+            
+            if (digits.length === 11 && digits.startsWith('1')) {
+                return `+1 (${digits.substring(1, 4)}) ${digits.substring(4, 7)}-${digits.substring(7)}`;
+            }
+            
+            // Generic formatting for other lengths
+            const countryCode = digits.length > 10 ? digits.substring(0, digits.length - 10) : '';
+            const mainNumber = digits.substring(countryCode.length);
+            
+            if (mainNumber.length === 10) {
+                return `+${countryCode} (${mainNumber.substring(0, 3)}) ${mainNumber.substring(3, 6)}-${mainNumber.substring(6)}`;
+            }
+            
+            // Fallback
+            return `+${digits}`;
+        }
+        
+        // Load all public data
+        async function loadPublicData() {
+            showLoader('Loading software catalog...');
+            
+            try {
+                const result = await callAPI('get_all_public_data');
+                
+                if (result.success) {
+                    publicData = result;
+                    displayAllData();
+                    loadNewsUpdates(); // Load news updates separately
+                } else {
+                    showNotification('Failed to load data: ' + (result.error || 'Unknown error'), 'error');
+                }
+            } catch (error) {
+                showNotification('Network error. Please try again.', 'error');
+            } finally {
+                hideLoader();
+            }
+        }
+        
+        // Refresh public data (without loader)
+        async function refreshPublicData() {
+            try {
+                const result = await callAPI('get_all_public_data');
+                
+                if (result.success) {
+                    publicData = result;
+                    displayContactInfo();
+                    displayVendorInfo();
+                    loadNewsUpdates();
+                    // Note: We don't refresh categories/software items to avoid UI disruption
+                }
+            } catch (error) {
+                console.log('Background refresh failed:', error);
+            }
+        }
+        
+        // Display all data
+        function displayAllData() {
+            displayCategories();
+            populateSoftwareDropdown();
+            displayContactInfo();
+            displayVendorInfo();
+        }
+        
+        // Display categories
+        function displayCategories() {
+            const container = document.getElementById('categoriesContainer');
+            const categories = publicData.categories || [];
+            
+            // Build categories map
+            categoriesMap = {};
+            categories.forEach(cat => {
+                categoriesMap[cat.ID] = cat.CategoryName;
+            });
+            
+            if (categories.length === 0) {
+                container.innerHTML = `
+                    <div class="glass-card p-8 text-center col-span-full">
+                        <i class="fas fa-folder-open text-4xl text-white/40 mb-4"></i>
+                        <p class="text-white/60">No categories available</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = categories.map(category => `
+                <div class="glass-card p-8 hover:border-red-500/30 transition-all cursor-pointer" 
+                     onclick="showCategorySoftware(${category.ID})">
+                    <div class="w-16 h-16 rounded-xl bg-gradient-to-br from-red-500/20 to-purple-600/20 flex items-center justify-center mb-6 mx-auto">
+                        <i class="fas fa-folder text-2xl text-red-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3 text-center">${category.CategoryName}</h3>
+                    <p class="text-white/60 text-center">Browse software in this category</p>
+                </div>
+            `).join('');
+        }
+        
+        // Show software for a specific category
+        async function showCategorySoftware(categoryId) {
+            showLoader('Loading software...');
+            
+            try {
+                // Get category name
+                const categoryName = categoriesMap[categoryId] || 'Category';
+                
+                // Update UI
+                document.getElementById('softwareCategories').classList.add('hidden');
+                document.getElementById('categorySoftwareSection').classList.remove('hidden');
+                document.getElementById('categoryTitle').textContent = categoryName;
+                document.getElementById('categoryDescription').textContent = 'Featured software and downloads for this category';
+                
+                // Get all software items
+                const result = await callAPI('get_all_public_data');
+                
+                if (result.success) {
+                    // Filter software by category
+                    const categorySoftware = result.softwareItems.filter(item => item.CategoryID == categoryId);
+                    
+                    if (categorySoftware.length === 0) {
+                        document.getElementById('categorySoftwareContainer').innerHTML = `
+                            <div class="glass-card p-8 text-center">
+                                <i class="fas fa-box-open text-4xl text-white/40 mb-4"></i>
+                                <p class="text-white/60">No software available in this category</p>
+                            </div>
+                        `;
+                    } else {
+                        displayCategorySoftware(categorySoftware);
+                    }
+                }
+            } catch (error) {
+                showNotification('Failed to load software', 'error');
+            } finally {
+                hideLoader();
+                // Scroll to category section
+                document.getElementById('categorySoftwareSection').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+        
+        // Display software for a category
+        function displayCategorySoftware(softwareItems) {
+            const container = document.getElementById('categorySoftwareContainer');
+            
+            container.innerHTML = softwareItems.map(item => {
+                // Parse features
+                const features = item.Features ? item.Features.split('||').map(f => f.trim()).filter(f => f) : [];
+                
+                return `
+                    <div class="glass-card p-8 software-item-card">
+                        <div class="flex flex-col lg:flex-row lg:items-start gap-8">
+                            <!-- Left Column: Software Info -->
+                            <div class="flex-1">
+                                <div class="flex items-start mb-6">
+                                    ${item.IconURL ? `
+                                        <img src="${item.IconURL}" alt="${item.SoftwareName}" 
+                                             class="w-16 h-16 rounded-xl mr-6">
+                                    ` : `
+                                        <div class="w-16 h-16 rounded-xl bg-gradient-to-br from-red-500/20 to-purple-600/20 flex items-center justify-center mr-6">
+                                            <i class="fas fa-box text-red-400 text-2xl"></i>
+                                        </div>
+                                    `}
+                                    <div class="flex-1">
+                                        <div class="flex flex-wrap items-center gap-4 mb-3">
+                                            <h3 class="text-2xl font-bold text-white">${item.SoftwareName}</h3>
+                                            <span class="px-4 py-1.5 rounded-full ${
+                                                item.Status === 'Active' ? 'bg-green-500/20 text-green-400 border border-green-500/30' :
+                                                item.Status === 'Beta' ? 'bg-yellow-500/20 text-yellow-400 border border-yellow-500/30' :
+                                                'bg-red-500/20 text-red-400 border border-red-500/30'
+                                            } text-sm font-medium">
+                                                ${item.Status}
+                                            </span>
+                                        </div>
+                                        
+                                        ${item.SoftwareDetails ? `
+                                            <p class="text-white/80 mb-6">${item.SoftwareDetails}</p>
+                                        ` : ''}
+                                        
+                                        <!-- Software Details Grid -->
+                                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+                                            ${item.BatchNumber ? `
+                                                <div class="bg-black/20 rounded-lg p-4">
+                                                    <p class="text-sm text-white/60 mb-1">Batch</p>
+                                                    <p class="text-white font-medium">${item.BatchNumber}</p>
+                                                </div>
+                                            ` : ''}
+                                            
+                                            ${item.OriginCountry ? `
+                                                <div class="bg-black/20 rounded-lg p-4">
+                                                    <p class="text-sm text-white/60 mb-1">Origin</p>
+                                                    <p class="text-white font-medium">${item.OriginCountry}</p>
+                                                </div>
+                                            ` : ''}
+                                            
+                                            ${item.CodingLanguage ? `
+                                                <div class="bg-black/20 rounded-lg p-4">
+                                                    <p class="text-sm text-white/60 mb-1">Language</p>
+                                                    <p class="text-white font-medium">${item.CodingLanguage}</p>
+                                                </div>
+                                            ` : ''}
+                                        </div>
+                                        
+                                        <!-- Features -->
+                                        ${features.length > 0 ? `
+                                            <div class="mb-6">
+                                                <h4 class="text-lg font-semibold text-white mb-3">Features</h4>
+                                                <ul class="grid grid-cols-1 md:grid-cols-2 gap-2">
+                                                    ${features.map(feature => `
+                                                        <li class="flex items-center text-white/80">
+                                                            <i class="fas fa-check text-green-400 mr-3"></i>
+                                                            <span>${feature}</span>
+                                                        </li>
+                                                    `).join('')}
+                                                </ul>
+                                            </div>
+                                        ` : ''}
+                                        
+                                        <!-- Legal Notice -->
+                                        ${item.LegalNotice ? `
+                                            <div class="mt-6 pt-6 border-t border-white/10">
+                                                <p class="text-sm text-white/60">
+                                                    <i class="fas fa-exclamation-circle mr-2"></i>
+                                                    ${item.LegalNotice}
+                                                </p>
+                                            </div>
+                                        ` : ''}
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Right Column: Action Buttons -->
+                            <div class="lg:w-1/3">
+                                <div class="glass-card p-6 space-y-6">
+                                    <!-- Demo Video Button -->
+                                    ${item.VimeoDemoURL ? `
+                                        <a href="${item.VimeoDemoURL}" target="_blank" 
+                                           class="glow-button w-full py-4 text-center bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 block">
+                                            <i class="fas fa-video mr-3"></i> See demo video for this software
+                                        </a>
+                                    ` : `
+                                        <button class="w-full py-4 text-center glass-card border border-white/20 text-white/60 cursor-not-allowed">
+                                            <i class="fas fa-video mr-3"></i> Demo video not available
+                                        </button>
+                                    `}
+                                    
+                                    <!-- Download Button - FIXED: Direct download -->
+                                    ${item.DropboxZIPLink ? `
+                                        <a href="${getDirectDownloadLink(item.DropboxZIPLink)}" 
+                                           class="glow-button w-full py-4 text-center bg-gradient-to-r from-blue-500 to-cyan-500 hover:from-blue-600 hover:to-cyan-600 block"
+                                           download>
+                                            <i class="fas fa-download mr-3"></i> Download ZIP
+                                        </a>
+                                        <p class="text-sm text-white/60 text-center">Direct Download</p>
+                                    ` : `
+                                        <button class="w-full py-4 text-center glass-card border border-white/20 text-white/60 cursor-not-allowed">
+                                            <i class="fas fa-download mr-3"></i> Download not available
+                                        </button>
+                                    `}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+        
+                // Get direct download link for Dropbox
+        function getDirectDownloadLink(dropboxLink) {
+            if (!dropboxLink) return '#';
+            
+            try {
+                // If it's already a direct link or normal link, return as-is
+                return dropboxLink;
+            } catch (e) {
+                console.error('Error returning Dropbox link:', e);
+                return dropboxLink;
+            }
+        }
+
+        
+        // Show all categories
+        function showAllCategories() {
+            document.getElementById('softwareCategories').classList.remove('hidden');
+            document.getElementById('categorySoftwareSection').classList.add('hidden');
+            document.getElementById('softwareCategories').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Scroll to download section
+        function scrollToDownloadSection() {
+            document.getElementById('softwareCategories').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Display contact info
+        function displayContactInfo() {
+            const container = document.getElementById('contactInfoContainer');
+            const contactInfo = publicData.contactInfo || {};
+            
+            // Format WhatsApp number
+            const whatsappFormatted = contactInfo.WhatsAppFormatted || formatWhatsAppNumber(contactInfo.WhatsApp || '');
+            const whatsappValue = contactInfo.WhatsApp || '';
+            const emailValue = contactInfo.Email || '';
+            const supportValue = contactInfo.SupportContact || '';
+            
+            container.innerHTML = `
+                <div class="glass-card p-6">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-green-500/20 to-emerald-500/20 flex items-center justify-center mr-4">
+                            <i class="fab fa-whatsapp text-green-400"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm text-white/60">WhatsApp Support</p>
+                            <p class="font-semibold text-white">${whatsappFormatted || 'Not available'}</p>
+                            ${whatsappValue ? `<p class="text-xs text-white/40">(${whatsappValue})</p>` : ''}
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="glass-card p-6">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-blue-500/20 to-indigo-500/20 flex items-center justify-center mr-4">
+                            <i class="fas fa-envelope text-blue-400"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm text-white/60">Email Support</p>
+                            ${emailValue ? `
+                                <a href="mailto:${emailValue}" class="font-semibold text-white hover:text-blue-300 transition-colors">
+                                    ${emailValue}
+                                </a>
+                            ` : '<p class="font-semibold text-white">Not available</p>'}
+                        </div>
+                    </div>
+                </div>
+                
+                ${supportValue ? `
+                    <div class="glass-card p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-purple-500/20 to-pink-500/20 flex items-center justify-center mr-4">
+                                <i class="fas fa-headset text-purple-400"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-white/60">Support Contact</p>
+                                <p class="font-semibold text-white">${supportValue}</p>
+                            </div>
+                        </div>
+                    </div>
+                ` : ''}
+            `;
+        }
+        
+        // Display vendor info
+        function displayVendorInfo() {
+            const container = document.getElementById('vendorInfoContainer');
+            const vendors = publicData.vendorInfo || [];
+            
+            if (vendors.length === 0) {
+                container.innerHTML = `
+                    <div class="glass-card p-6">
+                        <p class="text-white/60">No vendor information available</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = vendors.map(vendor => {
+                // Format WhatsApp number
+                const whatsappFormatted = vendor.WhatsAppFormatted || formatWhatsAppNumber(vendor.WhatsApp || '');
+                
+                return `
+                    <div class="glass-card p-6">
+                        <h4 class="font-bold text-white mb-3">${vendor.ProductName}</h4>
+                        <div class="space-y-3">
+                            <div class="flex items-center">
+                                <i class="fas fa-store text-white/60 mr-3 w-5"></i>
+                                <span class="text-white/80">${vendor.VendorName}</span>
+                            </div>
+                            
+                            ${vendor.WhatsApp ? `
+                                <div class="flex items-center">
+                                    <i class="fab fa-whatsapp text-green-400 mr-3 w-5"></i>
+                                    <span class="text-white/80">${whatsappFormatted}</span>
+                                </div>
+                            ` : ''}
+                            
+                            ${vendor.Email ? `
+                                <div class="flex items-center">
+                                    <i class="fas fa-envelope text-blue-400 mr-3 w-5"></i>
+                                    <a href="mailto:${vendor.Email}" class="text-white/80 hover:text-blue-300">
+                                        ${vendor.Email}
+                                    </a>
+                                </div>
+                            ` : ''}
+                            
+                            ${vendor.Notes ? `
+                                <div class="mt-4 pt-4 border-t border-white/10">
+                                    <p class="text-sm text-white/60">${vendor.Notes}</p>
+                                </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+        
+        // Load news updates
+        async function loadNewsUpdates() {
+            try {
+                const result = await callAPI('get_news_updates');
+                
+                if (result.success && result.newsUpdates && result.newsUpdates.length > 0) {
+                    displayNewsTicker(result.newsUpdates);
+                } else {
+                    // Hide news ticker if no updates
+                    document.getElementById('newsTickerContainer').classList.add('hidden');
+                    adjustNavPosition();
+                }
+            } catch (error) {
+                console.error('Failed to load news updates:', error);
+                document.getElementById('newsTickerContainer').classList.add('hidden');
+                adjustNavPosition();
+            }
+        }
+        
+        // Display news ticker
+        function displayNewsTicker(newsUpdates) {
+            const container = document.getElementById('newsTickerContainer');
+            const content = document.getElementById('newsTickerContent');
+            
+            // Clear previous content
+            content.innerHTML = '';
+            
+            // Duplicate news items for continuous scrolling
+            const duplicatedNews = [...newsUpdates, ...newsUpdates];
+            
+            duplicatedNews.forEach(newsItem => {
+                const newsElement = document.createElement('div');
+                newsElement.className = 'news-item';
+                newsElement.innerHTML = `
+                    <i class="fas fa-bullhorn news-icon"></i>
+                    <span>${newsItem.Message}</span>
+                `;
+                content.appendChild(newsElement);
+            });
+            
+            // Show the ticker
+            container.classList.remove('hidden');
+            adjustNavPosition();
+        }
+        
+        // Populate software dropdown for demo request
+        function populateSoftwareDropdown() {
+            const select = document.getElementById('demoSoftware');
+            const items = publicData.softwareItems || [];
+            
+            // Clear existing options except first
+            while (select.options.length > 1) {
+                select.remove(1);
+            }
+            
+            // Add software options
+            items.forEach(item => {
+                const option = document.createElement('option');
+                option.value = item.SoftwareName;
+                option.textContent = item.SoftwareName;
+                select.appendChild(option);
+            });
+        }
+        
+        // Submit demo request
+        async function submitDemoRequest() {
+            const name = document.getElementById('demoName').value.trim();
+            const whatsapp = document.getElementById('demoWhatsApp').value.trim();
+            const softwareName = document.getElementById('demoSoftware').value;
+            const button = document.getElementById('submitDemoBtn');
+            const originalHTML = showButtonLoading(button, 'Submitting...');
+            
+            // Validation
+            if (!name || !whatsapp || !softwareName) {
+                showFormMessage('error', 'Please fill all required fields');
+                restoreButton(button, originalHTML);
+                return;
+            }
+            
+            // WhatsApp validation (digits only)
+            if (!/^\d{10,15}$/.test(whatsapp)) {
+                showFormMessage('error', 'Please enter a valid WhatsApp number (10-15 digits only, no + sign)');
+                restoreButton(button, originalHTML);
+                return;
+            }
+            
+            try {
+                const result = await callAPI('submit_demo_request', {
+                    name: name,
+                    whatsapp: whatsapp,
+                    softwareName: softwareName
+                });
+                
+                if (result.success) {
+                    showFormMessage('success', 'Demo request submitted successfully! We will contact you shortly.');
+                    document.getElementById('demoRequestForm').reset();
+                } else {
+                    showFormMessage('error', 'Failed to submit request: ' + (result.error || 'Unknown error'));
+                }
+            } catch (error) {
+                showFormMessage('error', 'Network error. Please try again.');
+            } finally {
+                restoreButton(button, originalHTML);
+            }
+        }
+        
+        // Show form message
+        function showFormMessage(type, message) {
+            const messageDiv = document.getElementById('demoFormMessage');
+            messageDiv.className = type === 'success' ? 
+                'p-4 rounded-lg bg-green-500/20 text-green-400 border border-green-500/30' :
+                'p-4 rounded-lg bg-red-500/20 text-red-400 border border-red-500/30';
+            messageDiv.innerHTML = `
+                <div class="flex items-center">
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'} mr-2"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            messageDiv.classList.remove('hidden');
+            
+            setTimeout(() => {
+                messageDiv.classList.add('hidden');
+            }, 5000);
+        }
+        
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                if (this.getAttribute('href') === '#softwareCategories' && this.onclick) {
+                    // Already handled by onclick
+                    return;
+                }
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Expose functions to global scope
+        window.showCategorySoftware = showCategorySoftware;
+        window.showAllCategories = showAllCategories;
+        window.scrollToDownloadSection = scrollToDownloadSection;
+        window.getDirectDownloadLink = getDirectDownloadLink;
+    </script>
+</body>
+</html>
